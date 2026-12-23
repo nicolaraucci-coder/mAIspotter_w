@@ -1,0 +1,25 @@
+{
+  "name": "maispotter",
+  "productName": "mAIspotter",
+  "version": "0.1.0",
+  "description": "mAIspotter per Windows",
+  "author": "mAIspotter",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.10.0"
+  },
+  "build": {
+    "appId": "it.maispotter.desktop",
+    "productName": "mAIspotter",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "index.html", "icon.ico"],
+    "win": { "icon": "icon.ico", "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
